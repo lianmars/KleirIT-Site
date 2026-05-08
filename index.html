@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KleurIT | Ingeniería de Software para el Futuro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#00dbe7",
+                        "surface-dim": "#131313",
+                        "on-tertiary-container": "#e0fdff",
+                        "outline": "#8c90a1",
+                        "on-secondary-fixed-variant": "#6700b5",
+                        "on-primary-container": "#f8f7ff",
+                        "surface-container": "#201f1f",
+                        "on-primary-fixed-variant": "#003fa4",
+                        "surface-container-highest": "#353534",
+                        "secondary-fixed-dim": "#dcb8ff",
+                        "inverse-surface": "#e5e2e1",
+                        "inverse-primary": "#0054d6",
+                        "primary": "#b3c5ff",
+                        "secondary": "#dcb8ff",
+                        "on-secondary-container": "#dcb7ff",
+                        "on-primary-fixed": "#001849",
+                        "inverse-on-surface": "#313030",
+                        "on-error": "#690005",
+                        "on-secondary": "#480081",
+                        "surface-variant": "#353534",
+                        "surface-container-high": "#2a2a2a",
+                        "surface-bright": "#3a3939",
+                        "error-container": "#93000a",
+                        "tertiary": "#00dbe7",
+                        "surface-tint": "#b3c5ff",
+                        "error": "#ffb4ab",
+                        "primary-fixed": "#dae1ff",
+                        "secondary-fixed": "#efdbff",
+                        "on-secondary-fixed": "#2c0051",
+                        "surface-container-low": "#1c1b1b",
+                        "on-surface": "#e5e2e1",
+                        "background": "#131313",
+                        "outline-variant": "#424656",
+                        "primary-fixed-dim": "#b3c5ff",
+                        "on-tertiary": "#00363a",
+                        "on-background": "#e5e2e1",
+                        "on-tertiary-fixed-variant": "#004f54",
+                        "primary-container": "#0066ff",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-surface-variant": "#c2c6d8",
+                        "on-primary": "#002b75",
+                        "tertiary-fixed": "#74f5ff",
+                        "secondary-container": "#7701d0",
+                        "on-tertiary-fixed": "#002022",
+                        "tertiary-container": "#007e85",
+                        "surface": "#131313"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-xs": "4px",
+                        "stack-sm": "12px",
+                        "unit": "8px",
+                        "stack-md": "24px",
+                        "stack-lg": "48px",
+                        "margin-page": "40px",
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "stack-xl": "80px"
+                    },
+                    "fontFamily": {
+                        "display-xl": ["Plus Jakarta Sans"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-xl": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                        "label-sm": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "headline-md": ["32px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #0a0a0a; color: #e5e2e1; }
+        .glass-card {
+            background: rgba(15, 15, 18, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-top-color: rgba(255, 255, 255, 0.2);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            box-shadow: 0 0 20px rgba(220, 184, 255, 0.15);
+            transform: translateY(-4px);
+            border-color: rgba(179, 197, 255, 0.4);
+        }
+        .neon-glow-primary {
+            box-shadow: 0 0 15px rgba(0, 102, 255, 0.3);
+        }
+        .tech-gradient-border {
+            border: 1px solid;
+            border-image-source: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 100%);
+            border-image-slice: 1;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-sm h-20">
+<div class="flex justify-between items-center px-margin-page h-full w-full max-w-container-max mx-auto">
+<div class="flex items-center gap-stack-sm">
+<img alt="KleurIT Logo" class="h-10 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-HDRSizUrR2IoVsFOtf-uTxVe0UBhwWu4iK8rW4eafZ4HFjMcTbiSu5bJh3rcfI8MDN-hTN3qEEH0AH6ul98SEH9s6kkikH0BmBcvc8j9QwgjOtuuAFRovXQzhBzIre8GAgIwlXjpLFLvDhGNSzbMWLKae3PTcvNY6u7WDaxsaPL8TJZSiArzvuo382smkQbmtC2U83lWNYf68zXnziMHYRHJptkPi-TTFWb4aU86Hvc-x4N1rPu92YLcdKhGNo7-8vFNurfCRJqx"/>
+<span class="font-display-xl text-headline-md font-bold tracking-tighter text-on-surface">KleurIT</span>
+</div>
+<div class="hidden md:flex items-center gap-stack-lg">
+<a class="text-on-surface-variant font-body-md hover:text-primary transition-all duration-300" href="#about">About</a>
+<a class="text-on-surface-variant font-body-md hover:text-primary transition-all duration-300" href="#services">Services</a>
+<a class="text-on-surface-variant font-body-md hover:text-primary transition-all duration-300" href="#portfolio">Portfolio</a>
+<a class="text-on-surface-variant font-body-md hover:text-primary transition-all duration-300" href="#contact">Contact</a>
+<button class="bg-primary-container text-on-primary-container px-stack-md py-stack-xs rounded-full font-bold hover:scale-105 transition-transform active:scale-95">Get Started</button>
+</div>
+<button class="md:hidden text-on-surface">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="relative pt-stack-xl mt-20 flex items-center min-h-[90vh]">
+<div class="max-w-container-max mx-auto px-margin-page w-full grid grid-cols-1 lg:grid-cols-2 gap-stack-xl items-center">
+<div class="space-y-stack-md">
+<span class="font-label-sm text-label-sm text-tertiary-fixed-dim px-stack-sm py-1 border border-tertiary/20 rounded-full bg-tertiary/5 uppercase">Innovación Tecnológica</span>
+<h1 class="font-display-xl text-display-xl text-on-surface">Ingeniería de Software para el Futuro</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg">Desarrollamos soluciones SaaS escalables y software a medida que transforman la arquitectura digital de tu empresa con precisión técnica.</p>
+<div class="flex flex-wrap gap-stack-md pt-stack-sm">
+<button class="bg-primary-container text-on-primary-container px-10 py-4 rounded-lg font-bold text-lg hover:bg-secondary-container transition-colors neon-glow-primary">Iniciar Proyecto</button>
+<button class="border border-white/20 text-on-surface px-10 py-4 rounded-lg font-bold text-lg hover:bg-white/5 transition-colors">Ver Portafolio</button>
+</div>
+</div>
+<div class="relative hidden lg:block">
+<div class="absolute -inset-10 bg-primary/20 blur-[120px] rounded-full"></div>
+<div class="relative glass-card p-4 rounded-[32px] rotate-3 hover:rotate-0 transition-transform duration-700">
+<img class="rounded-[24px] w-full h-[500px] object-cover shadow-2xl" data-alt="A sophisticated dark-themed computer screen displaying intricate lines of code in shades of electric blue and neon violet. The screen is framed by a sleek, minimalist setup with soft purple atmospheric lighting. The overall mood is high-tech, professional, and forward-thinking, capturing the essence of a modern software development headquarters." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyx-LGY6iiMWxWt_QSpgaaKcCN2of648l_d9coURMg_-gS4mhnBhZYOa1PFyHecJZ9sQIf0Bv-TM9gvRW0t8Jxr_JCPxaInSQPw0YOCWCz7kmFLbMV_5YhZj1yBCL7Dfp3HO0tBRgNh3bUdmyQzXFS7JuZ2PyP2gS8YFEoiyW3G0X-m8owwKkuWgtTkzpHYf66NFPXRaZIuyldgKyQBnkTBwool90qDQytVpc4egqffmUKk2pSPEADm-MI6SH_a4l24vE00yF2I4w9"/>
+<div class="absolute -bottom-8 -left-8 glass-card p-6 rounded-2xl flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-tertiary/20 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">bolt</span>
+</div>
+<div>
+<p class="font-bold">Optimización</p>
+<p class="text-sm opacity-60">Arquitectura Limpia</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Quiénes Somos -->
+<section class="py-stack-xl bg-surface-container-lowest" id="about">
+<div class="max-w-container-max mx-auto px-margin-page">
+<div class="grid lg:grid-cols-2 gap-stack-xl items-center">
+<div class="space-y-stack-md order-2 lg:order-1">
+<h2 class="font-headline-lg text-headline-lg">Elevando el estándar tecnológico</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">En KleurIT, no solo escribimos código; construimos cimientos digitales sólidos. Nuestra misión es dotar a las empresas de herramientas tecnológicas que no solo resuelvan problemas actuales, sino que anticipen los desafíos del mañana.</p>
+<div class="grid grid-cols-2 gap-gutter pt-stack-sm">
+<div class="p-4 border-l-2 border-primary">
+<h4 class="text-3xl font-bold font-display-xl">99.9%</h4>
+<p class="text-sm opacity-60">Uptime de Sistemas</p>
+</div>
+<div class="p-4 border-l-2 border-secondary">
+<h4 class="text-3xl font-bold font-display-xl">250+</h4>
+<p class="text-sm opacity-60">Proyectos Entregados</p>
+</div>
+</div>
+</div>
+<div class="order-1 lg:order-2">
+<div class="relative rounded-2xl overflow-hidden aspect-video">
+<img class="w-full h-full object-cover" data-alt="A diverse team of software engineers in a minimalist, dimly lit tech studio. They are focused on a large holographic display showing complex architectural diagrams. The lighting is dominated by cool blues and vibrant neon accents, creating an atmosphere of intense collaboration and high-end engineering excellence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5HwrJOfZKxtgLbxdaMvYXwnbp8thRwib9bcFTx3HA_4GXPDgWKpZmcT8kwTdhcGf4jVAWAEbbisjWI2nWwgi06ok8NxC551C5aQtzNwNfvIxI05eTeRCpzw2-ZMI34y9nAmdR6-mLy43QBFi01u8ZJMl3g-HrZSA8Bcyze8tDHk92zWi_VQKWIqwGyIxe3nJEM76Xy11ardJxd-qwnh7iIZIGAisu27YJEX29iKpw5wZrnijx1QKYcGNI73LHfJFqNw0YVX8TCiXA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Servicios -->
+<section class="py-stack-xl" id="services">
+<div class="max-w-container-max mx-auto px-margin-page">
+<div class="text-center mb-stack-xl">
+<span class="font-label-sm text-label-sm text-secondary-fixed-dim">SOLUCIONES A MEDIDA</span>
+<h2 class="font-headline-lg text-headline-lg mt-stack-xs">Nuestros Servicios Premium</h2>
+</div>
+<div class="grid md:grid-cols-3 gap-gutter">
+<!-- Service 1 -->
+<div class="glass-card p-10 rounded-[32px] flex flex-col items-start gap-stack-md">
+<div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-4xl" data-weight="fill">calendar_month</span>
+</div>
+<h3 class="font-headline-md text-headline-md">Automatización con Google Calendar</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow">Optimiza tus flujos de trabajo mediante sincronización inteligente y disparadores personalizados para maximizar tu productividad diaria.</p>
+<div class="w-full pt-stack-md border-t border-white/10 mt-auto">
+<p class="font-label-sm text-label-sm opacity-60 mb-2">DESDE</p>
+<p class="text-2xl font-bold font-display-xl mb-6">$50.000 ARS</p>
+<button class="w-full bg-white/5 border border-white/10 hover:bg-primary/20 hover:border-primary py-3 rounded-xl transition-all duration-300 font-bold">Solicitar servicio</button>
+</div>
+</div>
+<!-- Service 2 -->
+<div class="glass-card p-10 rounded-[32px] flex flex-col items-start gap-stack-md border-primary/20">
+<div class="w-14 h-14 rounded-2xl bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-4xl" data-weight="fill">desktop_windows</span>
+</div>
+<h3 class="font-headline-md text-headline-md">Portafolio Web Profesional</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow">Muestra tu trabajo con una interfaz impecable, transiciones fluidas y una arquitectura SEO optimizada para destacar en tu industria.</p>
+<div class="w-full pt-stack-md border-t border-white/10 mt-auto">
+<p class="font-label-sm text-label-sm opacity-60 mb-2">DESDE</p>
+<p class="text-2xl font-bold font-display-xl mb-6">$50.000 ARS</p>
+<button class="w-full bg-primary-container text-on-primary-container py-3 rounded-xl hover:shadow-[0_0_15px_rgba(0,102,255,0.4)] transition-all duration-300 font-bold">Solicitar servicio</button>
+</div>
+</div>
+<!-- Service 3 -->
+<div class="glass-card p-10 rounded-[32px] flex flex-col items-start gap-stack-md">
+<div class="w-14 h-14 rounded-2xl bg-tertiary/10 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-4xl" data-weight="fill">rocket_launch</span>
+</div>
+<h3 class="font-headline-md text-headline-md">Landing Page Premium</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow">Landing pages de alto rendimiento diseñadas para convertir, con micro-interacciones avanzadas y diseño responsive impecable.</p>
+<div class="w-full pt-stack-md border-t border-white/10 mt-auto">
+<p class="font-label-sm text-label-sm opacity-60 mb-2">DESDE</p>
+<p class="text-2xl font-bold font-display-xl mb-6">$200.000 ARS</p>
+<button class="w-full bg-white/5 border border-white/10 hover:bg-primary/20 hover:border-primary py-3 rounded-xl transition-all duration-300 font-bold">Solicitar servicio</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Portafolio (Bento Grid) -->
+<section class="py-stack-xl bg-surface-container-lowest" id="portfolio">
+<div class="max-w-container-max mx-auto px-margin-page">
+<div class="flex justify-between items-end mb-stack-xl">
+<div>
+<span class="font-label-sm text-label-sm text-primary">NUESTRAS OBRAS</span>
+<h2 class="font-headline-lg text-headline-lg mt-stack-xs">Proyectos Seleccionados</h2>
+</div>
+<button class="hidden md:flex items-center gap-2 text-primary font-bold group">
+                    Explorar todo <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter auto-rows-[250px]">
+<div class="md:col-span-8 md:row-span-2 group relative overflow-hidden rounded-3xl">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A large, detailed data visualization dashboard displayed on a high-resolution ultra-wide monitor. The interface features glowing neon charts, holographic graphs, and complex metrics in a deep dark-mode aesthetic with vibrant blue and cyan accents. The scene is set in a modern, darkened workspace, emphasizing technical precision and data-driven intelligence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUVUQRCKPKDCoNE61Ys1Wk6HIVto6ImGa6DJla2h8bG4ZH6NC3YtgiZGB0mjbn4OPPDMmj2tstRABaacmmAxkHxZej1zM0zIBfl-TIMHmNTeLlH90o8uY2k387L3szgZJb25xATBqBog2o5BOJslIvtON5UhFkqOY38DhirCv8DR8q7RmjA72xwlFYpP8-NjrnsQf1S6JSnmIAsDS8KrX482vatvFcXRDQ4RZxJqlYjX2Etg2xiZbM2_mSil33Z57f3GMU8HMrUbbu"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent p-10 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-opacity">
+<h4 class="text-2xl font-bold">Nexus Analytics Dashboard</h4>
+<p class="text-on-surface-variant">Arquitectura SaaS de alto volumen</p>
+</div>
+</div>
+<div class="md:col-span-4 md:row-span-1 group relative overflow-hidden rounded-3xl">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A modern fintech mobile application interface shown on a high-end smartphone. The screen displays vibrant digital currency trends with sleek, minimalist UI elements and smooth gradients of violet and electric blue. The aesthetic is clean, professional, and future-ready, set against a dark, minimalist background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBB78wkkGs0B2x2_Q3aQcw2nWQM8tNlZ57H1h3jltd1c7ToakZbildU2yUGvUoleHmpxJbCq8oRGVL7Yv7-bOOvmYUOO7Woyw365FxwDsptO3Zv4MVIXq696VJ8i1RUCDYNVtiMzWb0Q9NFBiC_qYwOGpbIX34tqigzISq8kj8E-gFulxAXT3mua6XwySAoQJSsaUbk2tWQAXbOGj3j_LpgNkZ7NZLtzW7G4zCth1XHWFI_s2rwHeBr8zxhYkmUlJD4Z5RlR_mUb6Tt"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent p-6 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-opacity">
+<h4 class="text-xl font-bold">FinTech mobile UI</h4>
+</div>
+</div>
+<div class="md:col-span-4 md:row-span-1 group relative overflow-hidden rounded-3xl">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A close-up view of a sleek, futuristic circuit board glowing with neon blue and violet light paths. The photography is sharp, highlighting the micro-components and the precision of the hardware engineering. The mood is highly technical, reflecting sophisticated digital infrastructure and innovation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWrjrIHmxchSGP4bfihfFyKQ66mzP_s77xuq4XirnLuwk8GegoZx3-_7FmQJZXL-Ew9rFxPekVuKcSffFJJxmKpWsB7afy9BYva0xfhWP_adeKuaBTfqAxSjJjc1Jgg2NWFW0bIZakzNXIRvHnnZRwxEBlyZ8yoE6fE1LYEknb7ZyFE3rV3gXd2AsUIKfB1A-zuIHv_DEThnQBib47W5F9aU4hPz37H1tonzy1hcZ7B43wSq-FGBntGBVSiA0kGzrBeqDSZSmmKU6h"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent p-6 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-opacity">
+<h4 class="text-xl font-bold">Core API Infrastructure</h4>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonios -->
+<section class="py-stack-xl overflow-hidden">
+<div class="max-w-container-max mx-auto px-margin-page">
+<div class="text-center mb-stack-xl">
+<h2 class="font-headline-lg text-headline-lg">Voces de Confianza</h2>
+</div>
+<div class="flex gap-gutter overflow-x-auto pb-stack-md snap-x">
+<!-- Testimonial 1 -->
+<div class="snap-center min-w-[350px] glass-card p-8 rounded-2xl flex flex-col gap-4">
+<div class="flex text-tertiary">
+<span class="material-symbols-outlined" data-weight="fill">star</span>
+<span class="material-symbols-outlined" data-weight="fill">star</span>
+<span class="material-symbols-outlined" data-weight="fill">star</span>
+<span class="material-symbols-outlined" data-weight="fill">star</span>
+<span class="material-symbols-outlined" data-weight="fill">star</span>
+</div>
+<p class="italic text-on-surface-variant flex-grow">"La atención al detalle en la arquitectura del software fue excepcional. Superaron nuestras expectativas en cada hito."</p>
+<div class="flex items-center gap-4 mt-4">
+<div class="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-secondary"></div>
+<div>
+<p class="font-bold">Alejandro Rossi</p>
+<p class="text-xs opacity-50">CTO, TechFlow Solutions</p>
+</div>
+</div>
+</div>
+<!-- Testimonial 2 -->
+<div class="snap-center min-w-[350px] glass-card p-8 rounded-2xl flex flex-col gap-4">
+<div class="flex text-tertiary">
+<span class="material-symbols-outlined" data-weight="fill">star</span>
+<span class="material-symbols-outlined" data-weight="fill">star</span>
+<span class="material-symbols-outlined" data-weight="fill">star</span>
+<span class="material-symbols-outlined" data-weight="fill">star</span>
+<span class="material-symbols-outlined" data-weight="fill">star</span>
+</div>
+<p class="italic text-on-surface-variant flex-grow">"Gracias a KleurIT, nuestra eficiencia operativa mejoró un 40% tras la implementación de las automatizaciones."</p>
+<div class="flex items-center gap-4 mt-4">
+<div class="w-12 h-12 rounded-full bg-gradient-to-br from-tertiary to-primary"></div>
+<div>
+<p class="font-bold">Marta Varela</p>
+<p class="text-xs opacity-50">Founder, Visionary Lab</p>
+</div>
+</div>
+</div>
+<!-- Testimonial 3 -->
+<div class="snap-center min-w-[350px] glass-card p-8 rounded-2xl flex flex-col gap-4">
+<div class="flex text-tertiary">
+<span class="material-symbols-outlined" data-weight="fill">star</span>
+<span class="material-symbols-outlined" data-weight="fill">star</span>
+<span class="material-symbols-outlined" data-weight="fill">star</span>
+<span class="material-symbols-outlined" data-weight="fill">star</span>
+<span class="material-symbols-outlined" data-weight="fill">star</span>
+</div>
+<p class="italic text-on-surface-variant flex-grow">"Su capacidad para traducir conceptos de negocio complejos en una interfaz de usuario fluida es inigualable."</p>
+<div class="flex items-center gap-4 mt-4">
+<div class="w-12 h-12 rounded-full bg-gradient-to-br from-secondary to-tertiary"></div>
+<div>
+<p class="font-bold">Julian Perez</p>
+<p class="text-xs opacity-50">Head of Design, Kreativ Studio</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Formulario de Contacto -->
+<section class="py-stack-xl relative" id="contact">
+<div class="absolute inset-0 bg-primary/5 -z-10"></div>
+<div class="max-w-container-max mx-auto px-margin-page">
+<div class="max-w-2xl mx-auto glass-card p-margin-page rounded-[40px]">
+<div class="text-center mb-stack-lg">
+<h2 class="font-headline-lg text-headline-lg">Construyamos el Futuro</h2>
+<p class="text-on-surface-variant mt-stack-xs">Cuéntanos sobre tu proyecto y nos pondremos en contacto en menos de 24 horas.</p>
+</div>
+<form class="space-y-stack-md">
+<div class="grid md:grid-cols-2 gap-gutter">
+<div class="relative">
+<input class="peer w-full bg-[#050505] border-white/10 rounded-xl px-4 py-4 text-on-surface focus:border-primary focus:ring-0 transition-all placeholder-transparent outline-none" id="name" placeholder=" " type="text"/>
+<label class="absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant/50 transition-all peer-focus:top-3 peer-focus:text-xs peer-focus:text-primary peer-[:not(:placeholder-shown)]:top-3 peer-[:not(:placeholder-shown)]:text-xs" for="name">Nombre Completo</label>
+</div>
+<div class="relative">
+<input class="peer w-full bg-[#050505] border-white/10 rounded-xl px-4 py-4 text-on-surface focus:border-primary focus:ring-0 transition-all placeholder-transparent outline-none" id="email" placeholder=" " type="email"/>
+<label class="absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant/50 transition-all peer-focus:top-3 peer-focus:text-xs peer-focus:text-primary peer-[:not(:placeholder-shown)]:top-3 peer-[:not(:placeholder-shown)]:text-xs" for="email">Email Corporativo</label>
+</div>
+</div>
+<div class="relative">
+<select class="w-full bg-[#050505] border-white/10 rounded-xl px-4 py-4 text-on-surface focus:border-primary focus:ring-0 transition-all appearance-none outline-none" id="service">
+<option value="">Selecciona un servicio</option>
+<option value="automation">Automatización</option>
+<option value="portfolio">Portafolio Web</option>
+<option value="landing">Landing Page Premium</option>
+</select>
+</div>
+<div class="relative">
+<textarea class="peer w-full bg-[#050505] border-white/10 rounded-xl px-4 py-4 text-on-surface focus:border-primary focus:ring-0 transition-all placeholder-transparent outline-none" id="message" placeholder=" " rows="4"></textarea>
+<label class="absolute left-4 top-6 -translate-y-1/2 text-on-surface-variant/50 transition-all peer-focus:top-3 peer-focus:text-xs peer-focus:text-primary peer-[:not(:placeholder-shown)]:top-3 peer-[:not(:placeholder-shown)]:text-xs" for="message">Detalles del Proyecto</label>
+</div>
+<button class="w-full py-4 bg-primary text-on-primary font-bold text-lg rounded-xl hover:shadow-[0_0_25px_rgba(179,197,255,0.4)] hover:brightness-110 transition-all" type="submit">Enviar Propuesta</button>
+</form>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant/20 py-stack-lg">
+<div class="max-w-container-max mx-auto px-margin-page">
+<div class="flex flex-col md:flex-row justify-between items-center gap-gutter mb-stack-lg">
+<div class="flex items-center gap-stack-sm">
+<img alt="KleurIT" class="h-8 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-HDRSizUrR2IoVsFOtf-uTxVe0UBhwWu4iK8rW4eafZ4HFjMcTbiSu5bJh3rcfI8MDN-hTN3qEEH0AH6ul98SEH9s6kkikH0BmBcvc8j9QwgjOtuuAFRovXQzhBzIre8GAgIwlXjpLFLvDhGNSzbMWLKae3PTcvNY6u7WDaxsaPL8TJZSiArzvuo382smkQbmtC2U83lWNYf68zXnziMHYRHJptkPi-TTFWb4aU86Hvc-x4N1rPu92YLcdKhGNo7-8vFNurfCRJqx"/>
+<span class="font-display-xl text-headline-sm text-on-surface">KleurIT</span>
+</div>
+<div class="flex flex-wrap justify-center gap-stack-md">
+<a class="text-on-surface-variant font-label-sm hover:text-tertiary transition-colors duration-200 uppercase" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant font-label-sm hover:text-tertiary transition-colors duration-200 uppercase" href="#">Terms of Service</a>
+<a class="text-on-surface-variant font-label-sm hover:text-tertiary transition-colors duration-200 uppercase" href="#">Github</a>
+<a class="text-on-surface-variant font-label-sm hover:text-tertiary transition-colors duration-200 uppercase" href="#">LinkedIn</a>
+</div>
+</div>
+<div class="text-center pt-stack-md border-t border-white/5">
+<p class="font-body-md text-on-surface-variant opacity-60">© 2024 KleurIT. Architectural Integrity in Software Engineering.</p>
+</div>
+</div>
+</footer>
+</body></html>
