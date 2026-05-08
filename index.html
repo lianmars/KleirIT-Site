@@ -121,15 +121,48 @@
             border-image-source: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 100%);
             border-image-slice: 1;
         }
+        /* Mobile Menu */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            width: min(90vw, 19rem);
+            max-width: 100%;
+        }
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        .mobile-overlay {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+        .mobile-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        /* Mobile typography */
+        @media (max-width: 767px) {
+            .text-display-xl { font-size: 2.25rem !important; }
+            .text-headline-lg { font-size: 1.75rem !important; }
+            .text-headline-md { font-size: 1.35rem !important; }
+            .font-body-lg { font-size: 0.95rem !important; }
+            .font-body-md { font-size: 0.9rem !important; }
+            .px-margin-page { padding-left: 16px !important; padding-right: 16px !important; }
+            .py-stack-xl { padding-top: 48px !important; padding-bottom: 48px !important; }
+            .pt-stack-xl { padding-top: 48px !important; }
+            .mb-stack-xl { margin-bottom: 32px !important; }
+            .max-w-container-max { max-width: 100% !important; }
+            .glass-card { border-radius: 1.25rem !important; }
+        }
     </style>
 </head>
 <body class="font-body-md text-on-surface overflow-x-hidden">
 <!-- TopNavBar -->
-<nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-sm h-20">
+<nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-sm h-16 md:h-20">
 <div class="flex justify-between items-center px-margin-page h-full w-full max-w-container-max mx-auto">
 <div class="flex items-center gap-stack-sm">
-<img alt="KleurIT Logo" class="h-10 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-HDRSizUrR2IoVsFOtf-uTxVe0UBhwWu4iK8rW4eafZ4HFjMcTbiSu5bJh3rcfI8MDN-hTN3qEEH0AH6ul98SEH9s6kkikH0BmBcvc8j9QwgjOtuuAFRovXQzhBzIre8GAgIwlXjpLFLvDhGNSzbMWLKae3PTcvNY6u7WDaxsaPL8TJZSiArzvuo382smkQbmtC2U83lWNYf68zXnziMHYRHJptkPi-TTFWb4aU86Hvc-x4N1rPu92YLcdKhGNo7-8vFNurfCRJqx"/>
-<span class="font-display-xl text-headline-md font-bold tracking-tighter text-on-surface">KleurIT</span>
+<img alt="KleurIT Logo" class="h-8 md:h-10 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-HDRSizUrR2IoVsFOtf-uTxVe0UBhwWu4iK8rW4eafZ4HFjMcTbiSu5bJh3rcfI8MDN-hTN3qEEH0AH6ul98SEH9s6kkikH0BmBcvc8j9QwgjOtuuAFRovXQzhBzIre8GAgIwlXjpLFLvDhGNSzbMWLKae3PTcvNY6u7WDaxsaPL8TJZSiArzvuo382smkQbmtC2U83lWNYf68zXnziMHYRHJptkPi-TTFWb4aU86Hvc-x4N1rPu92YLcdKhGNo7-8vFNurfCRJqx"/>
+<span class="font-display-xl text-xl md:text-headline-md font-bold tracking-tighter text-on-surface">KleurIT</span>
 </div>
 <div class="hidden md:flex items-center gap-stack-lg">
 <a class="text-on-surface-variant font-body-md hover:text-primary transition-all duration-300" href="#about">About</a>
@@ -138,21 +171,41 @@
 <a class="text-on-surface-variant font-body-md hover:text-primary transition-all duration-300" href="#contact">Contact</a>
 <button class="bg-primary-container text-on-primary-container px-stack-md py-stack-xs rounded-full font-bold hover:scale-105 transition-transform active:scale-95">Get Started</button>
 </div>
-<button class="md:hidden text-on-surface">
-<span class="material-symbols-outlined">menu</span>
+<button id="menu-toggle" class="md:hidden text-on-surface p-2" aria-label="Abrir menú">
+<span class="material-symbols-outlined text-3xl">menu</span>
 </button>
 </div>
 </nav>
+<!-- Mobile Menu Overlay -->
+<div id="mobile-overlay" class="mobile-overlay fixed inset-0 bg-black/60 z-[60]"></div>
+<!-- Mobile Menu Panel -->
+<div id="mobile-menu" class="mobile-menu fixed top-0 right-0 h-full w-72 z-[70] bg-surface-container border-l border-white/10 backdrop-blur-2xl flex flex-col">
+<div class="flex justify-between items-center px-6 h-16 border-b border-white/10">
+<span class="font-display-xl text-lg font-bold text-on-surface">Menú</span>
+<button id="menu-close" class="text-on-surface p-2" aria-label="Cerrar menú">
+<span class="material-symbols-outlined text-3xl">close</span>
+</button>
+</div>
+<div class="flex flex-col gap-2 px-6 py-8">
+<a class="text-on-surface-variant text-lg py-3 border-b border-white/5 hover:text-primary transition-colors" href="#about" onclick="closeMobileMenu()">About</a>
+<a class="text-on-surface-variant text-lg py-3 border-b border-white/5 hover:text-primary transition-colors" href="#services" onclick="closeMobileMenu()">Services</a>
+<a class="text-on-surface-variant text-lg py-3 border-b border-white/5 hover:text-primary transition-colors" href="#portfolio" onclick="closeMobileMenu()">Portfolio</a>
+<a class="text-on-surface-variant text-lg py-3 border-b border-white/5 hover:text-primary transition-colors" href="#contact" onclick="closeMobileMenu()">Contact</a>
+</div>
+<div class="px-6 mt-auto pb-8">
+<button class="w-full bg-primary-container text-on-primary-container py-3 rounded-xl font-bold hover:scale-105 transition-transform active:scale-95">Get Started</button>
+</div>
+</div>
 <!-- Hero Section -->
-<section class="relative pt-stack-xl mt-20 flex items-center min-h-[90vh]">
+<section class="relative pt-stack-xl mt-16 md:mt-20 flex items-center min-h-[70vh] md:min-h-[90vh]">
 <div class="max-w-container-max mx-auto px-margin-page w-full grid grid-cols-1 lg:grid-cols-2 gap-stack-xl items-center">
 <div class="space-y-stack-md">
 <span class="font-label-sm text-label-sm text-tertiary-fixed-dim px-stack-sm py-1 border border-tertiary/20 rounded-full bg-tertiary/5 uppercase">Innovación Tecnológica</span>
-<h1 class="font-display-xl text-display-xl text-on-surface">Ingeniería de Software para el Futuro</h1>
+<h1 class="font-display-xl text-display-xl text-on-surface leading-tight">Ingeniería de Software para el Futuro</h1>
 <p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg">Desarrollamos soluciones SaaS escalables y software a medida que transforman la arquitectura digital de tu empresa con precisión técnica.</p>
 <div class="flex flex-wrap gap-stack-md pt-stack-sm">
-<button class="bg-primary-container text-on-primary-container px-10 py-4 rounded-lg font-bold text-lg hover:bg-secondary-container transition-colors neon-glow-primary">Iniciar Proyecto</button>
-<button class="border border-white/20 text-on-surface px-10 py-4 rounded-lg font-bold text-lg hover:bg-white/5 transition-colors">Ver Portafolio</button>
+<button class="bg-primary-container text-on-primary-container px-6 md:px-10 py-3 md:py-4 rounded-lg font-bold text-base md:text-lg hover:bg-secondary-container transition-colors neon-glow-primary">Iniciar Proyecto</button>
+<button class="border border-white/20 text-on-surface px-6 md:px-10 py-3 md:py-4 rounded-lg font-bold text-base md:text-lg hover:bg-white/5 transition-colors">Ver Portafolio</button>
 </div>
 </div>
 <div class="relative hidden lg:block">
@@ -179,7 +232,7 @@
 <div class="space-y-stack-md order-2 lg:order-1">
 <h2 class="font-headline-lg text-headline-lg">Elevando el estándar tecnológico</h2>
 <p class="font-body-lg text-body-lg text-on-surface-variant">En KleurIT, no solo escribimos código; construimos cimientos digitales sólidos. Nuestra misión es dotar a las empresas de herramientas tecnológicas que no solo resuelvan problemas actuales, sino que anticipen los desafíos del mañana.</p>
-<div class="grid grid-cols-2 gap-gutter pt-stack-sm">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter pt-stack-sm">
 <div class="p-4 border-l-2 border-primary">
 <h4 class="text-3xl font-bold font-display-xl">99.9%</h4>
 <p class="text-sm opacity-60">Uptime de Sistemas</p>
@@ -208,7 +261,7 @@
 </div>
 <div class="grid md:grid-cols-3 gap-gutter">
 <!-- Service 1 -->
-<div class="glass-card p-10 rounded-[32px] flex flex-col items-start gap-stack-md">
+<div class="glass-card p-6 md:p-10 rounded-[24px] md:rounded-[32px] flex flex-col items-start gap-stack-md">
 <div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
 <span class="material-symbols-outlined text-4xl" data-weight="fill">calendar_month</span>
 </div>
@@ -221,7 +274,7 @@
 </div>
 </div>
 <!-- Service 2 -->
-<div class="glass-card p-10 rounded-[32px] flex flex-col items-start gap-stack-md border-primary/20">
+<div class="glass-card p-6 md:p-10 rounded-[24px] md:rounded-[32px] flex flex-col items-start gap-stack-md border-primary/20">
 <div class="w-14 h-14 rounded-2xl bg-secondary/10 flex items-center justify-center text-secondary">
 <span class="material-symbols-outlined text-4xl" data-weight="fill">desktop_windows</span>
 </div>
@@ -234,7 +287,7 @@
 </div>
 </div>
 <!-- Service 3 -->
-<div class="glass-card p-10 rounded-[32px] flex flex-col items-start gap-stack-md">
+<div class="glass-card p-6 md:p-10 rounded-[24px] md:rounded-[32px] flex flex-col items-start gap-stack-md">
 <div class="w-14 h-14 rounded-2xl bg-tertiary/10 flex items-center justify-center text-tertiary">
 <span class="material-symbols-outlined text-4xl" data-weight="fill">rocket_launch</span>
 </div>
@@ -252,7 +305,7 @@
 <!-- Portafolio (Bento Grid) -->
 <section class="py-stack-xl bg-surface-container-lowest" id="portfolio">
 <div class="max-w-container-max mx-auto px-margin-page">
-<div class="flex justify-between items-end mb-stack-xl">
+<div class="flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-end mb-stack-xl">
 <div>
 <span class="font-label-sm text-label-sm text-primary">NUESTRAS OBRAS</span>
 <h2 class="font-headline-lg text-headline-lg mt-stack-xs">Proyectos Seleccionados</h2>
@@ -261,7 +314,7 @@
                     Explorar todo <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
 </button>
 </div>
-<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter auto-rows-[250px]">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter auto-rows-[200px] md:auto-rows-[250px]">
 <div class="md:col-span-8 md:row-span-2 group relative overflow-hidden rounded-3xl">
 <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A large, detailed data visualization dashboard displayed on a high-resolution ultra-wide monitor. The interface features glowing neon charts, holographic graphs, and complex metrics in a deep dark-mode aesthetic with vibrant blue and cyan accents. The scene is set in a modern, darkened workspace, emphasizing technical precision and data-driven intelligence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUVUQRCKPKDCoNE61Ys1Wk6HIVto6ImGa6DJla2h8bG4ZH6NC3YtgiZGB0mjbn4OPPDMmj2tstRABaacmmAxkHxZej1zM0zIBfl-TIMHmNTeLlH90o8uY2k387L3szgZJb25xATBqBog2o5BOJslIvtON5UhFkqOY38DhirCv8DR8q7RmjA72xwlFYpP8-NjrnsQf1S6JSnmIAsDS8KrX482vatvFcXRDQ4RZxJqlYjX2Etg2xiZbM2_mSil33Z57f3GMU8HMrUbbu"/>
 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent p-10 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-opacity">
@@ -292,7 +345,7 @@
 </div>
 <div class="flex gap-gutter overflow-x-auto pb-stack-md snap-x">
 <!-- Testimonial 1 -->
-<div class="snap-center min-w-[350px] glass-card p-8 rounded-2xl flex flex-col gap-4">
+<div class="snap-center min-w-[280px] md:min-w-[350px] glass-card p-6 md:p-8 rounded-2xl flex flex-col gap-4">
 <div class="flex text-tertiary">
 <span class="material-symbols-outlined" data-weight="fill">star</span>
 <span class="material-symbols-outlined" data-weight="fill">star</span>
@@ -310,7 +363,7 @@
 </div>
 </div>
 <!-- Testimonial 2 -->
-<div class="snap-center min-w-[350px] glass-card p-8 rounded-2xl flex flex-col gap-4">
+<div class="snap-center min-w-[280px] md:min-w-[350px] glass-card p-6 md:p-8 rounded-2xl flex flex-col gap-4">
 <div class="flex text-tertiary">
 <span class="material-symbols-outlined" data-weight="fill">star</span>
 <span class="material-symbols-outlined" data-weight="fill">star</span>
@@ -328,7 +381,7 @@
 </div>
 </div>
 <!-- Testimonial 3 -->
-<div class="snap-center min-w-[350px] glass-card p-8 rounded-2xl flex flex-col gap-4">
+<div class="snap-center min-w-[280px] md:min-w-[350px] glass-card p-6 md:p-8 rounded-2xl flex flex-col gap-4">
 <div class="flex text-tertiary">
 <span class="material-symbols-outlined" data-weight="fill">star</span>
 <span class="material-symbols-outlined" data-weight="fill">star</span>
@@ -352,7 +405,7 @@
 <section class="py-stack-xl relative" id="contact">
 <div class="absolute inset-0 bg-primary/5 -z-10"></div>
 <div class="max-w-container-max mx-auto px-margin-page">
-<div class="max-w-2xl mx-auto glass-card p-margin-page rounded-[40px]">
+<div class="max-w-2xl mx-auto glass-card p-6 md:p-margin-page rounded-[24px] md:rounded-[40px]">
 <div class="text-center mb-stack-lg">
 <h2 class="font-headline-lg text-headline-lg">Construyamos el Futuro</h2>
 <p class="text-on-surface-variant mt-stack-xs">Cuéntanos sobre tu proyecto y nos pondremos en contacto en menos de 24 horas.</p>
@@ -405,4 +458,25 @@
 </div>
 </div>
 </footer>
+<script>
+    const menuToggle = document.getElementById('menu-toggle');
+    const menuClose = document.getElementById('menu-close');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileOverlay = document.getElementById('mobile-overlay');
+
+    function openMobileMenu() {
+        mobileMenu.classList.add('open');
+        mobileOverlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeMobileMenu() {
+        mobileMenu.classList.remove('open');
+        mobileOverlay.classList.remove('open');
+        document.body.style.overflow = '';
+    }
+
+    menuToggle.addEventListener('click', openMobileMenu);
+    menuClose.addEventListener('click', closeMobileMenu);
+    mobileOverlay.addEventListener('click', closeMobileMenu);
+</script>
 </body></html>
